@@ -1,0 +1,169 @@
+### Board Service API Testing
+### Base URL: http://localhost:3001/api/v1
+
+### ============================================
+### Health Check Endpoints
+### ============================================
+
+### Health Check
+GET http://localhost:3001/api/v1/health
+
+### Readiness Check
+GET http://localhost:3001/api/v1/health/ready
+
+
+### ============================================
+### Board Endpoints
+### ============================================
+
+### Create a Board
+POST http://localhost:3001/api/v1/boards
+Content-Type: application/json
+
+{
+  "name": "Project Alpha",
+  "description": "Main project board for Alpha initiative",
+  "isPublic": false,
+  "settings": {
+    "allowComments": true,
+    "allowAttachments": true
+  }
+}
+
+### Get All Boards
+GET http://localhost:3001/api/v1/boards
+
+### Get Board by ID (Replace with actual board ID)
+GET http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE
+
+### Update Board
+PUT http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE
+Content-Type: application/json
+
+{
+  "name": "Project Alpha - Updated",
+  "description": "Updated description",
+  "isPublic": true
+}
+
+### Delete Board
+DELETE http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE
+
+
+### ============================================
+### Column Endpoints
+### ============================================
+
+### Create Column - To Do
+POST http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/columns
+Content-Type: application/json
+
+{
+  "name": "To Do",
+  "position": 0,
+  "color": "#FF6B6B",
+  "wipLimit": 10
+}
+
+### Create Column - In Progress
+POST http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/columns
+Content-Type: application/json
+
+{
+  "name": "In Progress",
+  "position": 1,
+  "color": "#4ECDC4",
+  "wipLimit": 5
+}
+
+### Create Column - Done
+POST http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/columns
+Content-Type: application/json
+
+{
+  "name": "Done",
+  "position": 2,
+  "color": "#95E1D3"
+}
+
+### Update Column
+PUT http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/columns/YOUR_COLUMN_ID_HERE
+Content-Type: application/json
+
+{
+  "name": "In Review",
+  "position": 1,
+  "wipLimit": 3
+}
+
+### Delete Column
+DELETE http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/columns/YOUR_COLUMN_ID_HERE
+
+
+### ============================================
+### Member Endpoints
+### ============================================
+
+### Get Board Members
+GET http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/members
+
+### Add Member to Board
+POST http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/members
+Content-Type: application/json
+
+{
+  "userId": "user-uuid-123",
+  "role": "member",
+  "permissions": {
+    "canEditBoard": false,
+    "canDeleteTasks": true
+  }
+}
+
+### Add Admin Member
+POST http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/members
+Content-Type: application/json
+
+{
+  "userId": "user-uuid-456",
+  "role": "admin"
+}
+
+### Update Member Role
+PUT http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/members/YOUR_MEMBER_ID_HERE
+Content-Type: application/json
+
+{
+  "role": "viewer",
+  "permissions": {
+    "canComment": true
+  }
+}
+
+### Remove Member
+DELETE http://localhost:3001/api/v1/boards/YOUR_BOARD_ID_HERE/members/YOUR_MEMBER_ID_HERE
+
+
+### ============================================
+### Test Scenarios
+### ============================================
+
+### Scenario 1: Create Complete Board
+# 1. Create board
+# 2. Create three columns (To Do, In Progress, Done)
+# 3. Add team members
+# 4. Get board details to verify
+
+### Scenario 2: Permission Testing
+# 1. Create board as owner
+# 2. Add member with viewer role
+# 3. Try to update board (should fail for viewer)
+# 4. Update member to admin role
+# 5. Try to update board (should succeed)
+
+### Scenario 3: Column Management
+# 1. Create board
+# 2. Create multiple columns with positions
+# 3. Reorder columns by updating positions
+# 4. Set WIP limits on columns
+# 5. Delete a column
